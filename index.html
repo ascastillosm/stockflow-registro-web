@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#082858"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="StockFlow"><title>StockFlow CEDI | Registro de datos</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/stockflow.svg"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<main class="shell">
+  <header><div class="mark"><i></i><i></i></div><div><small>STOCKFLOW CEDI</small><h1>Registro de datos</h1></div><span id="offline">● Funciona offline</span></header>
+  <nav><button data-view="captura" class="selected">Captura</button><button data-view="productividad">Productividad</button><button data-view="registros">Registros</button></nav>
+
+  <section id="captura" class="view active">
+    <div class="grid">
+      <article class="card jornada"><p class="label">JORNADA</p><h2 id="jornadaEstado">Jornada sin iniciar</h2><p id="jornadaDetalle">Configure los datos y active la jornada.</p><button id="jornadaBtn" class="primary">▶ Iniciar jornada</button><button id="terminarBtn" class="secondary">■ Finalizar jornada</button></article>
+      <article class="card configuracion"><p class="label">CONFIGURACIÓN ACTIVA</p><div class="fields"><label>Identificador<input id="identificador" placeholder="Ej. PERCH-ALM-01"></label><label>Responsable<input id="responsable" placeholder="Nombre del responsable"></label><label>Actividad<select id="actividad"><option>Sobrestock</option><option>Sobrantes</option><option>Cambio de U.M.</option><option>Recuperados</option></select></label><label>Fecha<input id="fecha" type="date"></label></div><button id="guardarConfig" class="outline">Guardar configuración</button></article>
+    </div>
+    <article class="card captura-card"><div class="capture-head"><div><p class="label">CAPTURA RÁPIDA</p><h2>Escanee código y registre cantidad</h2></div><span class="activity-chip" id="chipActividad">Sin jornada</span></div><div class="capture-grid"><label class="barcode">Código de barras<input id="codigo" inputmode="numeric" autocomplete="off" placeholder="Escanee o digite el código"></label><button id="camara" class="camera">⌁<span>Cámara</span></button><label class="cantidad">Cantidad<div><button id="menos">−</button><input id="cantidad" type="number" min="1" max="999" value="1"><button id="mas">+</button></div></label></div><button id="guardarLectura" class="save">Guardar y siguiente →</button><p id="mensajeCaptura" class="message">Inicie la jornada para comenzar a registrar.</p></article>
+  </section>
+
+  <section id="productividad" class="view">
+    <article class="hero"><p class="label light">PRODUCTIVIDAD DEL DÍA</p><h2>Tiempo efectivo y producción</h2><p id="estadoTiempo">La jornada aún no está activa.</p></article>
+    <div class="stats"><article><span>Productos</span><b id="productos">0</b></article><article><span>Bultos</span><b id="bultos">0</b></article><article><span>Horas regulares</span><b id="horasReg">0:00</b></article><article><span>Horas extra</span><b id="horasExtra">0:00</b></article></div>
+    <div class="productivity"><article class="card"><p class="label">PRODUCTIVIDAD REGULAR</p><strong id="prodRegular">0.0</strong><span>bultos / hora · primeras 8 h efectivas</span></article><article class="card overtime"><p class="label">PRODUCTIVIDAD EXTRA</p><strong id="prodExtra">0.0</strong><span>bultos / hora · después de 8 h efectivas</span></article></div>
+    <article class="card chart-card"><h3>Bultos por hora</h3><canvas id="chart" height="220"></canvas></article>
+  </section>
+
+  <section id="registros" class="view"><div class="records-head"><div><p class="label">REGISTROS Y EXPORTACIÓN</p><h2><span id="totalRegistros">0</span> registros guardados</h2></div><button id="exportar" class="primary">↓ Descargar CSV para Excel</button></div><div id="listaRegistros" class="records"></div><button id="limpiar" class="danger">Limpiar jornada y registros</button></section>
+</main>
+<dialog id="cameraDialog"><div class="modal-title">Lectura con cámara<button id="cerrarCamara">×</button></div><div class="camera-placeholder"><b>⌁</b><p>Al publicar este sitio como PWA, el navegador solicitará permiso para utilizar la cámara del teléfono.</p><small>Mientras tanto puede usar el lector físico o digitar el código.</small></div></dialog>
+<script src="app.js"></script></body></html>
+
