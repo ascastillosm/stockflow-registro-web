@@ -1,0 +1,14 @@
+{
+  "name": "StockFlow CEDI - Registro de Datos",
+  "short_name": "StockFlow",
+  "description": "Captura offline de productividad e inventario para CEDI.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef3f8",
+  "theme_color": "#082858",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src":"icons/stockflow.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
+
